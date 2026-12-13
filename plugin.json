@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "id": "community.tool.auto-snapshot",
+  "version": "0.1.0-alpha.1",
+  "name": {
+    "zh-CN": "自动快照备份",
+    "en-US": "Auto Snapshot Backup"
+  },
+  "description": {
+    "zh-CN": "虚拟机关机后自动创建还原点，并可手动为指定虚拟机快照、查看快照列表与保留策略。",
+    "en-US": "Creates a restore point automatically after a VM stops, with manual commands to snapshot a VM, list snapshots, and review the retention policy."
+  },
+  "publisher": "XiaoLiu-Builder",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/XiaoLiu-Builder/reims-auto-snapshot",
+  "icon": {
+    "tone": "emerald",
+    "svg": "icon.svg"
+  },
+  "engines": {
+    "pluginApi": "^1.3.0"
+  },
+  "platforms": [
+    "windows-x64"
+  ],
+  "entry": {
+    "sidecar": "bin/auto-snapshot.exe"
+  },
+  "permissions": [
+    "vm:read",
+    "vm:control",
+    "ui:notify"
+  ],
+  "settings": {
+    "title": {
+      "zh-CN": "自动快照备份",
+      "en-US": "Auto Snapshot Backup"
+    },
+    "x-scope": "app",
+    "x-order": [
+      "afterStop",
+      "keepCount",
+      "prefix",
+      "notifyOnSuccess"
+    ],
+    "properties": {
+      "afterStop": {
+        "type": "boolean",
+        "title": {
+          "zh-CN": "关机后自动快照",
+          "en-US": "Snapshot after stop"
+        },
+        "description": {
+          "zh-CN": "虚拟机正常关机后自动创建一份还原点。",
+          "en-US": "Create a restore point automatically after a VM stops."
+        },
+        "default": true,
+        "x-effect": "immediate"
+      },
+      "keepCount": {
+        "type": "integer",
+        "title": {
+          "zh-CN": "保留自动快照份数",
+          "en-US": "Automatic snapshots to keep"
+        },
+        "description": {
+          "zh-CN": "超过该份数时会提醒手动清理；当前接口暂不支持自动删除快照。",
+          "en-US": "Warn when this many automatic snapshots are exceeded; deleting snapshots is not automated yet."
+        },
+        "default": 5,
+        "minimum": 1,
+        "maximum": 30,
+        "x-effect": "immediate"
+      },
+      "prefix": {
+        "type": "string",
+        "title": {
+          "zh-CN": "快照名称前缀",
+          "en-US": "Snapshot name prefix"
+        },
+        "description": {
+          "zh-CN": "自动快照名称以该前缀加时间戳命名，例如 auto-20261213-213000。",
+          "en-US": "Automatic snapshots are named with this prefix plus a timestamp, e.g. auto-20261213-213000."
+        },
+        "default": "auto",
+        "x-effect": "immediate"
+      },
+      "notifyOnSuccess": {
+        "type": "boolean",
+        "title": {
+          "zh-CN": "发送快照通知",
+          "en-US": "Notify on snapshots"
+        },
+        "description": {
+          "zh-CN": "快照创建成功或失败时在 Reims-Go 弹出通知。",
+          "en-US": "Show a Reims-Go notification when a snapshot succeeds or fails."
+        },
+        "default": true,
+        "x-effect": "immediate"
+      }
+    }
+  },
+  "contributes": {
+    "hooks": [
+      {
+        "event": "vm.afterStop"
+      }
+    ],
+    "commands": [
+      {
+        "id": "snapshot-now",
+        "title": {
+          "zh-CN": "立即快照",
+          "en-US": "Snapshot now"
+        },
+        "description": {
+          "zh-CN": "为指定虚拟机立即创建一份还原点。",
+          "en-US": "Create a restore point for the selected VM now."
+        }
+      },
+      {
+        "id": "list",
+        "title": {
+          "zh-CN": "查看快照列表",
+          "en-US": "List snapshots"
+        },
+        "description": {
+          "zh-CN": "列出指定虚拟机的全部还原点。",
+          "en-US": "List all restore points for the selected VM."
+        }
+      },
+      {
+        "id": "status",
+        "title": {
+          "zh-CN": "备份策略状态",
+          "en-US": "Backup policy status"
+        },
+        "description": {
+          "zh-CN": "查看当前保留份数、命名前缀与自动快照开关。",
+          "en-US": "Review retention count, name prefix, and auto-snapshot switches."
+        }
+      }
+    ]
+  }
+}
