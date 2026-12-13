@@ -1,0 +1,8 @@
+{
+  "id": "community.tool.auto-snapshot",
+  "repo": "XiaoLiu-Builder/reims-auto-snapshot",
+  "kind": "tool",
+  "trust": "community",
+  "channel": "alpha",
+  "tags": ["snapshot", "backup", "restore-point", "automation"]
+}
